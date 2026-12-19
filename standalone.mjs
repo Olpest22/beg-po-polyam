@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs'
+const read = path => readFileSync('dist/'+path,'utf8')
+const html = read('index.html')
+  .replace(/<link rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/, (_,p)=>'<style>'+read(p)+'</style>')
+  .replace(/<script type="module"[^>]+src="([^"]+)"[^>]*><\/script>/, (_,p)=>'<script type="module">'+read(p)+'</script>')
+if(html.includes('/assets/')) throw Error('Unbundled asset')
+writeFileSync('dist/play.html',html)
+writeFileSync('dist/level2.html',html)
+writeFileSync('dist/level3.html',html)
+writeFileSync('dist/endless.html',html)
+writeFileSync('dist/.assetsignore','*.png\n')

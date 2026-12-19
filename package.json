@@ -1,0 +1,1 @@
+{"name":"tetrad-lab","private":true,"type":"module","scripts":{"dev":"vite","test":"node --experimental-strip-types --test tests/*.mjs","build":"tsc --noEmit && vite build && node standalone.mjs"},"devDependencies":{"vite":"7.3.5","typescript":"5.9.3"}}

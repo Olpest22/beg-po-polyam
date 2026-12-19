@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Бег по полям · Отскок</title></head>
+<body><main>
+<section id="stage">
+<canvas aria-label="Игровое поле. Коснись, чтобы прыгнуть"></canvas>
+<header><button id="home" aria-label="Меню" title="Меню">☰</button><b id="count">0 м</b><b id="hits">0 касаний</b><button id="restart" title="Заново" aria-label="Заново">↻</button><button id="toggle" aria-label="Настройки" title="Настройки (F2)">⚙</button></header>
+<div id="menu" hidden>
+ <div id="cover">
+  <div class="stamp">ДЕМО</div>
+  <h2>Бег по<br>полям</h2>
+  <svg viewBox="0 -13 340 195" aria-hidden="true">
+   <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M28 132L106 99M60 133L87 122M31 107L92 84M115 149L157 130M219 39L251 23"/>
+    <path d="M282 72l5 14 14 4-14 6-3 14-5-14-14-4 14-6zM76 35l3 10 9 2-9 4-2 10-4-10-9-2 9-4z"/>
+   </g>
+   <g transform="rotate(-23 175 90)" fill="currentColor">
+    <path d="M186 70C158 24 162 1 175 5Q187 7 194 58C195 27 209 -1 219 7Q231 15 205 65C243 77 232 124 192 127Q151 147 102 129Q120 128 126 112C136 76 160 91 186 70"/>
+    <path d="M166 96Q135 96 102 112Q118 96 131 96Q104 94 95 78C115 83 122 65 141 73L165 84Z" fill="#ed492e"/>
+    <path d="M162 81Q173 113 194 124" stroke="#ed492e" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <g fill="#fffdf4"><ellipse cx="199" cy="89" rx="4" ry="7"/><ellipse cx="218" cy="88" rx="3.5" ry="6"/></g>
+    <circle cx="94" cy="122" r="5"/><circle cx="78" cy="131" r="3"/><circle cx="112" cy="144" r="3"/>
+   </g>
+  </svg>
+  <button id="resume" hidden>Продолжить забег</button>
+  <button id="normal"><span>Обычный режим</span><i>→</i></button>
+  <button id="infinite"><span>Бесконечный бег</span><i>∞</i></button>
+  <button id="leaders"><svg viewBox="0 0 24 24" fill="#ffd363" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 5H2Q2 12 8 12M18 5H22Q22 12 16 12M6 3H18Q18 15 12 15Q6 15 6 3ZM12 15V20M7 21H17"/></svg>Таблица лидеров</button>
+ </div>
+ <div id="board" hidden>
+  <button id="back">← Меню</button>
+  <h2>Лидеры</h2>
+  <div id="tabs"><button id="local">На устройстве</button><button id="online">Общий топ</button></div>
+  <select id="ranking" aria-label="Рейтинг режима"><option value="1">1 · Клетка</option><option value="2">2 · Чернильный рой</option><option value="3">3 · Мутация</option><option value="0">∞ · Бесконечный бег</option></select>
+  <p id="criteria"></p>
+  <ol id="rows"></ol>
+  <p id="notice" role="status"></p>
+  <label>Ник <input id="nickname" maxlength="16" autocomplete="off" placeholder="Заяц"></label>
+  <button id="publish" hidden></button>
+ </div>
+</div>
+<div id="hint"><strong id="title">Бег по полям</strong><br>Коснись, чтобы прыгнуть<div id="pb"></div></div>
+<div id="tip">Прыгай в момент касания стены,<br>чтобы набрать скорость</div>
+<div id="empty" hidden><strong id="reason">Чернила кончились</strong><div id="result"></div><button id="next" hidden>Уровень 2 · Чернильный рой →</button><button id="remix" hidden>Повторить эту трассу</button><span id="retry">Коснись, чтобы начать заново</span></div>
+</section>
+<aside>
+<div class="bar"><small>БЕГ ПО ПОЛЯМ</small><span id="fps"></span><button id="close" aria-label="Закрыть">×</button></div>
+<h1>Отскок</h1>
+<label id="chapter">Режим <select id="levelPick"><option value="1">1 · Клетка</option><option value="2">2 · Чернильный рой</option><option value="3">3 · Мутация</option><option value="0">∞ · Бесконечный бег</option></select></label>
+<div id="routes" hidden><button id="original"></button><button id="shuffle">Новая трасса</button></div>
+<button id="finale" hidden>Тренировка стрелков · 1710 м</button>
+<details id="profile">
+<summary>Стиль игры <span id="progress"></span></summary>
+<div id="styleStats"></div>
+<p>Учитывается последний финиш на каждом уровне. Тренировки и неудачные попытки профиль не меняют.</p>
+<p id="temporary" hidden>Хранилище недоступно. Данные останутся до закрытия страницы.</p>
+</details>
+<div id="rules">
+<label>Комбо <select id="mode"><option value="risk">Риск · у шипа</option><option value="rhythm">Ритм · у стены</option></select></label>
+<p id="guide"></p>
+</div>
+<div id="route"><label><input type="checkbox" id="obstacles" checked><span id="trackLabel">Шипы · 1 км</span></label>
+<label><input type="checkbox" id="practice"> Без поражений</label></div>
+<details id="scoring"><summary>Очки и препятствия</summary>
+<p>∞ · Бесконечный бег. После 300 м скорость плавно растёт до +30%. На втором километре рой атакует раньше, на третьем встречи меняются каждый забег. После 3 км все враги перемешиваются. Высота и очки сохраняются отдельно от уровней.</p>
+<p>После первого финиша открываются случайные трассы этого уровня. После поражения на случайной трассе следующая попытка проходит на новой. У случайных трасс общий рекорд отдельно от исходной.</p>
+<p>В обычном режиме первые 300 м второго уровня безопасны от атак. Жёлтые кляксы дают 200 очков. Красный глаз и пунктир предупреждают об атаке. Покинь отмеченную стену или сбей атакующую кляксу в прыжке за 400 очков.</p>
+<p>С 1700 м появляются стрелки с оранжевыми крыльями. Уходи от прицела заранее. Снаряд опасен и в прыжке. За самого стрелка — 500 очков.</p>
+<p>За чистый обход одного шипа или целого ряда — 100 очков. При комбо от ×50 ещё 50 очков за проход.</p>
+<p>В режиме «Риск» каждый балл комбо у шипов приносит 50 очков. Good +50, Perfect +150, Insane +250.</p>
+<p>Враги дают комбо в режиме «Риск». Сбей камикадзе в прыжке (+5), пропусти пулю вплотную при отскоке (+3) или оттолкнись перед самой пастью мутанта (+5). С ×50 следи за полоской под комбо. Бонус за риск заполняет её. Через 90 м без бонуса серия сбрасывается.</p>
+<p>Фиолетовые чернила сбрасывают комбо и на 0,45 с замедляют бег по стене. Перепрыгни пятно, чтобы сохранить серию. В пробе выбранное комбо фиксировано.</p>
+<p>Мутация · с 100 м зелёные паразиты замедляют бег до прыжка. С 200 м налетают камикадзе, с 300 м стреляют оранжевые кляксы. Паразит на зайце примет один выстрел и исчезнет.</p>
+<p>С 600 м спускаются мутанты. Красного обойди. Когда появится зелёный пунктир, довези паразита до мутанта на своей стене (+600) или прыгни, чтобы бросить на другую (+800). Кормление обнуляет текущее комбо. Чтобы сохранить серию, прыгни от мутанта на своей стене или останься на месте, если он напротив.</p>
+<p>Рекорды хранятся на устройстве отдельно для каждого темпа и режима. Пробы, тренировки и смена физики в забеге не учитываются.</p></details>
+<div id="tempo">
+<div class="bar"><label><input id="dynamic" type="checkbox" checked> Разгон</label>
+<button id="adjust" aria-expanded="false" aria-controls="timing">Темп ▾</button></div>
+<div id="timing" hidden><p>Разгон плавно следует за комбо. Форсаж включается с ×50. В режиме «Риск» он гаснет после 90 м без бонуса за риск.</p></div>
+<output id="live"></output>
+</div>
+<div id="supply">
+<div class="bar"><label><input id="enabled" type="checkbox"> Расход чернил</label>
+<button id="tune" aria-expanded="false" aria-controls="balance">Баланс ▾</button></div>
+<div id="balance" hidden><small>До 200 м расход вчетверо ниже</small></div>
+</div>
+<div class="preview">
+<div class="bar"><label for="combo">Проба комбо <output id="level">×50</output></label><button id="demo">Показать</button></div>
+<input id="combo" type="range" min="0" max="100" value="50" aria-label="Комбо для предпросмотра">
+<label><input type="checkbox" id="manual"> Прыгать самому в пробе</label>
+</div>
+<nav><button data-p="0">Мягкий</button><button data-p="1">Обычный</button><button data-p="2">Резкий</button></nav>
+<div id="sliders"></div>
+<div class="bar checks"><label><input type="checkbox" id="sound" checked> Звук</label><label><input type="checkbox" id="vibe"> Вибрация</label>
+<select id="shape" aria-label="Облик зайца"><option value="ink">Клякса</option><option value="round">Округлый</option><option value="classic">С лапками</option></select></div>
+<footer><button id="save">Сохранить</button><button id="reset">Сбросить</button></footer>
+<div id="note" role="status">Пробел — прыжок · F2 — настройки</div>
+</aside>
+</main><script type="module" src="/src/main.ts"></script></body></html>

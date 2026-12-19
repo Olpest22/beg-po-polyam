@@ -1,0 +1,8 @@
+{
+  "name": "beg-po-polyam",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-24",
+  "assets": { "directory": "./dist" },
+  "d1_databases": [{ "binding": "DB", "database_name": "ink-leaders" }],
+  "observability": { "enabled": true }
+}
